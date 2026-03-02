@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="th"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;MSU MakeFriend&lt;/title&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*{box-sizing:border-box;margin:0;padding:0;font-family:'Prompt',sans-serif;}</p>
+<p class="p2"><br></p>
+<p class="p1">body{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,#667eea,#764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height:100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">header{text-align:center;padding:40px 20px 20px;}</p>
+<p class="p2"><br></p>
+<p class="p1">.container{width:90%;max-width:1100px;margin:auto;margin-bottom:60px;}</p>
+<p class="p2"><br></p>
+<p class="p1">.hidden{display:none;}</p>
+<p class="p2"><br></p>
+<p class="p1">button{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:12px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:#333;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:.3s;</p>
+<p class="p1">}</p>
+<p class="p1">button:hover{transform:scale(1.05);}</p>
+<p class="p2"><br></p>
+<p class="p1">.back-btn{background:rgba(0,0,0,.4);color:white;}</p>
+<p class="p2"><br></p>
+<p class="p1">.grid{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:repeat(auto-fit,minmax(250px,1fr));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:30px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.card{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter:blur(15px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,.15);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:25px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:.3s;</p>
+<p class="p1">}</p>
+<p class="p1">.card:hover{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:translateY(-8px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,.25);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Quiz */</p>
+<p class="p1">.question{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,.15);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:20px;</p>
+<p class="p1">}</p>
+<p class="p1">label{display:block;margin:6px 0;cursor:pointer;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Post */</p>
+<p class="p1">textarea{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:600px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.file-input{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.post{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter:blur(15px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,.15);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:15px auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:600px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.post img{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:70px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:70px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>object-fit:cover;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.post-text{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex:1;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.thank-you{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(0,0,0,.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:inline-block;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1">&lt;h1&gt;🌟 MSU MakeFriend 🌟&lt;/h1&gt;</p>
+<p class="p1">&lt;p&gt;หาเพื่อนใหม่ตามคณะและสาขา&lt;/p&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="quizSection"&gt;</p>
+<p class="p1">&lt;h2 style="text-align:center;"&gt;🎯 แบบสอบถามสไตล์เพื่อนของคุณ&lt;/h2&gt;</p>
+<p class="p1">&lt;form id="quizForm"&gt;&lt;/form&gt;</p>
+<p class="p1">&lt;div style="text-align:center;"&gt;</p>
+<p class="p1">&lt;button onclick="submitQuiz()"&gt;เริ่มหาเพื่อน 🚀&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="facultySection" class="grid hidden"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="majorSection" class="grid hidden"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="makeFriendSection" class="hidden" style="text-align:center;"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">const quizData=[</p>
+<p class="p1">{q:"1) เวลาเจอคนใหม่คุณเป็นแบบไหน?",options:["เข้าหาก่อน","รอให้ทัก","คุยนิดหน่อย","เขินแต่จริงใจ"]},</p>
+<p class="p1">{q:"2) คุณอยากได้เพื่อนแบบไหน?",options:["สายฮา","สายเรียน","สายกิจกรรม","เข้าใจเรา"]},</p>
+<p class="p1">{q:"3) เวลาว่างคุณชอบทำอะไร?",options:["ดูหนัง","เล่นเกม","ออกกำลังกาย","คาเฟ่"]},</p>
+<p class="p1">{q:"4) ถ้าเพื่อนชวนเที่ยวกระทันหัน?",options:["ไปเลย","คิดก่อน","ดูเงินก่อน","ปฏิเสธ"]},</p>
+<p class="p1">{q:"5) สิ่งสำคัญของคำว่าเพื่อนคือ?",options:["จริงใจ","สนุก","ช่วยเหลือ","เข้าใจ"]},</p>
+<p class="p1">{q:"6) ถ้าทะเลาะกับเพื่อนจะ?",options:["ง้อก่อน","รอคุย","คุยตรงๆ","ปล่อยเวลา"]},</p>
+<p class="p1">{q:"7) คุณเลือกแบบไหน?",options:["เพื่อนเยอะ","เพื่อนน้อยแต่สนิท","กลุ่มใหญ่","มีคนเดียวก็พอ"]}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const quizForm=document.getElementById("quizForm");</p>
+<p class="p2"><br></p>
+<p class="p1">quizData.forEach((item,i)=&gt;{</p>
+<p class="p1">let div=document.createElement("div");</p>
+<p class="p1">div.className="question";</p>
+<p class="p1">let html=`&lt;h3&gt;${item.q}&lt;/h3&gt;`;</p>
+<p class="p1">item.options.forEach(opt=&gt;{</p>
+<p class="p1">html+=`&lt;label&gt;&lt;input type="radio" name="q${i}" required&gt; ${opt}&lt;/label&gt;`;</p>
+<p class="p1">});</p>
+<p class="p1">div.innerHTML=html;</p>
+<p class="p1">quizForm.appendChild(div);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">function submitQuiz(){</p>
+<p class="p1">if(!quizForm.checkValidity()){</p>
+<p class="p1">alert("กรุณาตอบให้ครบก่อน 😊");</p>
+<p class="p1">return;</p>
+<p class="p1">}</p>
+<p class="p1">document.getElementById("quizSection").classList.add("hidden");</p>
+<p class="p1">facultySection.classList.remove("hidden");</p>
+<p class="p1">showFaculties();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">const data={ "คณะมนุษยศาสตร์และสังคมศาสตร์📚":[ "ประวัติศาสตร์","จีน","ไทย","ยุโรป","อังกฤษ", "อาเซียน","เอเชีย","ภูมิศาสตร์", "สื่อสารมวลชนและเอกสาร","การพัฒนาชุมชน"], "คณะวิทยาศาสตร์🔬": [ "คณิตศาสตร์","เคมี","จุลชีววิทยา","ชีวเคมี", "ชีววิทยา","เทคโนโลยีพลังงาน","ฟิสิกส์","สถิติ"], "คณะวิศวกรรมศาสตร์⚙️": [ "วิศวกรรมทั่วไป","วิศวกรรมเครื่องกล","วิศวกรรมไฟฟ้า", "วิศวกรรมเมคคาทรอนิกส์","วิศวกรรมยานยนต์", "วิศวกรรมโยธา","วิศวกรรมระบบราง", "วิศวกรรมสิ่งแวดล้อม","วิศวกรรมอาหาร"], "คณะพยาบาลศาสตร์🩹": ["พยาบาลศาสตร์"], "คณะศึกษาศาสตร์🖌️": [ "วิทยาศาสตร์การกีฬา","จิตวิทยา","การศึกษาปฐมวัย", "คณิตศาสตร์","เทคโนโลยีและสื่อสารการศึกษา", "ภาษาไทยและภาษาต่างประเทศ","สังคมศึกษา", "สุขศึกษา พลศึกษา และนันทนาการ","วิทยาศาสตร์ทั่วไป"], "คณะเภสัชศาสตร์💊": ["การบริบาลทางเภสัชกรรม"], "คณะเทคโนโลยี💻": [ "เทคโนโลยีการอาหาร","เทคโนโลยีชีวภาพ", "ประมง","พืชไร่นา","พืชสวน","สัตวศาสตร์"], "คณะการบัญชีและการจัดการ💰": [ "การเงิน","การจัดการ","การบัญชี","การตลาด", "คอมพิวเตอร์ธุรกิจ","บริหารธุรกิจ", "ระบบสารสนเทศ","เศรษฐศาสตร์"], "คณะการท่องเที่ยวและการโรงแรม🌍": [ "การท่องเที่ยวและการโรงแรม"], "คณะสถาปัตยกรรมศาสตร์ ผังเมืองและนฤมิตศิลป์🗿": [ "การออกแบบนิเทศศิลป์","ภูมิสถาปัตยกรรม", "วางแผนภาคและเมือง","สถาปัตยกรรม", "สถาปัตยกรรมภายใน"], "คณะวิทยาการสารสนเทศ🖥️": [ "เทคโนโลยีสารสนเทศ","วิทยาการคอมพิวเตอร์", "วิทยาการ วิทยาศาสตร์ข้อมูล","นิเทศศาสตร์"], "วิทยาลัยการเมืองการปกครอง🕯️": [ "การปกครอง","รัฐประศาสนศาสตร์","รัฐศาสตร์"], "คณะสาธารณสุขศาสตร์🦠": [ "โภชนาการ","สาธารณสุข"], "คณะแพทยศาสตร์🩺": [ "แพทยศาสตร์","การแพทย์แผนไทยประยุกต์", "ปฏิบัติการฉุกเฉินการแพทย์"], "คณะสิ่งแวดล้อมและทรัพยากรศาสตร์🌳": [ "การจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม", "เทคโนโลยีสิ่งแวดล้อม","ครุศาสตร์"], "วิทยาลัยดุริยางคศิลป์🎼": ["ดุริยางคศิลป์"], "คณะสัตวแพทยศาสตร์🐶": ["สัตวแพทยศาสตร์"], "คณะนิติศาสตร์⚖️": ["นิติศาสตร์"], "คณะศิลปกรรมศาสตร์และวัฒนธรรมศาสตร์👨🏻‍🎨": [ "การออกแบบ","ทัศนศิลป์", "ศิลปะการแสดง","ศิลปวัฒนธรรม"] };</p>
+<p class="p1">const facultySection=document.getElementById("facultySection");</p>
+<p class="p1">const majorSection=document.getElementById("majorSection");</p>
+<p class="p1">const makeFriendSection=document.getElementById("makeFriendSection");</p>
+<p class="p2"><br></p>
+<p class="p1">let currentMajor="";</p>
+<p class="p2"><br></p>
+<p class="p1">function showFaculties(){</p>
+<p class="p1">facultySection.innerHTML="";</p>
+<p class="p1">majorSection.classList.add("hidden");</p>
+<p class="p1">makeFriendSection.classList.add("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1">for(let faculty in data){</p>
+<p class="p1">let div=document.createElement("div");</p>
+<p class="p1">div.className="card";</p>
+<p class="p1">div.innerText=faculty;</p>
+<p class="p1">div.onclick=()=&gt;showMajors(faculty);</p>
+<p class="p1">facultySection.appendChild(div);</p>
+<p class="p1">}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showMajors(faculty){</p>
+<p class="p1">facultySection.classList.add("hidden");</p>
+<p class="p1">majorSection.classList.remove("hidden");</p>
+<p class="p1">majorSection.innerHTML="";</p>
+<p class="p2"><br></p>
+<p class="p1">data[faculty].forEach(major=&gt;{</p>
+<p class="p1">let div=document.createElement("div");</p>
+<p class="p1">div.className="card";</p>
+<p class="p1">div.innerText=major;</p>
+<p class="p1">div.onclick=()=&gt;showMakeFriend(major);</p>
+<p class="p1">majorSection.appendChild(div);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">let back=document.createElement("button");</p>
+<p class="p1">back.innerText="ย้อนกลับ";</p>
+<p class="p1">back.className="back-btn";</p>
+<p class="p1">back.onclick=showFaculties;</p>
+<p class="p1">majorSection.appendChild(back);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showMakeFriend(major){</p>
+<p class="p1">currentMajor=major;</p>
+<p class="p1">majorSection.classList.add("hidden");</p>
+<p class="p1">makeFriendSection.classList.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1">makeFriendSection.innerHTML=`</p>
+<p class="p1">&lt;h2&gt;${major}&lt;/h2&gt;</p>
+<p class="p1">&lt;textarea id="userText" placeholder="แนะนำตัวได้เลย 🎉"&gt;&lt;/textarea&gt;&lt;br&gt;</p>
+<p class="p1">&lt;input type="file" id="userImage" accept="image/*" class="file-input"&gt;&lt;br&gt;</p>
+<p class="p1">&lt;button onclick="postMessage()"&gt;โพสต์&lt;/button&gt;</p>
+<p class="p1">&lt;div id="posts"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;br&gt;</p>
+<p class="p1">&lt;button class="back-btn" onclick="showFaculties()"&gt;กลับหน้าหลัก&lt;/button&gt;</p>
+<p class="p1">`;</p>
+<p class="p1">loadPosts();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function postMessage(){</p>
+<p class="p1">let text=document.getElementById("userText").value;</p>
+<p class="p1">let file=document.getElementById("userImage").files[0];</p>
+<p class="p2"><br></p>
+<p class="p1">if(text.trim()==="" &amp;&amp; !file) return;</p>
+<p class="p2"><br></p>
+<p class="p1">if(file){</p>
+<p class="p1">let reader=new FileReader();</p>
+<p class="p1">reader.onload=function(e){</p>
+<p class="p1">savePost(text,e.target.result);</p>
+<p class="p1">};</p>
+<p class="p1">reader.readAsDataURL(file);</p>
+<p class="p1">}else{</p>
+<p class="p1">savePost(text,null);</p>
+<p class="p1">}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function savePost(text,image){</p>
+<p class="p1">let posts=JSON.parse(localStorage.getItem(currentMajor))||[];</p>
+<p class="p1">posts.push({text:text,image:image});</p>
+<p class="p1">localStorage.setItem(currentMajor,JSON.stringify(posts));</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("userText").value="";</p>
+<p class="p1">document.getElementById("userImage").value="";</p>
+<p class="p1">loadPosts();</p>
+<p class="p1">showThankYou();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadPosts(){</p>
+<p class="p1">let postsDiv=document.getElementById("posts");</p>
+<p class="p1">postsDiv.innerHTML="";</p>
+<p class="p1">let posts=JSON.parse(localStorage.getItem(currentMajor))||[];</p>
+<p class="p2"><br></p>
+<p class="p1">posts.forEach(post=&gt;{</p>
+<p class="p1">let div=document.createElement("div");</p>
+<p class="p1">div.className="post";</p>
+<p class="p2"><br></p>
+<p class="p1">if(post.image){</p>
+<p class="p1">let img=document.createElement("img");</p>
+<p class="p1">img.src=post.image;</p>
+<p class="p1">div.appendChild(img);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let textDiv=document.createElement("div");</p>
+<p class="p1">textDiv.className="post-text";</p>
+<p class="p1">textDiv.innerText=post.text;</p>
+<p class="p2"><br></p>
+<p class="p1">div.appendChild(textDiv);</p>
+<p class="p1">postsDiv.prepend(div);</p>
+<p class="p1">});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showThankYou(){</p>
+<p class="p1">let message=document.createElement("div");</p>
+<p class="p1">message.className="thank-you";</p>
+<p class="p1">message.innerHTML="✅ ขอบคุณที่เข้ามาร่วมเล่นกับเรา ❤";</p>
+<p class="p1">makeFriendSection.insertBefore(message, makeFriendSection.children[3]);</p>
+<p class="p1">setTimeout(()=&gt;{message.remove();},3000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
